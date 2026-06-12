@@ -1,7 +1,7 @@
 Module {
 	name: 'os_release'
-	description: 'Freedesktop OS Release Parser'
-	version: '1.0.0'
+	description: 'freedesktop.org os-release parser'
+	version: '1.0.1'
 	license: 'Unlicense'
 	dependencies: []
 }
