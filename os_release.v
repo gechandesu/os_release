@@ -2,13 +2,18 @@ module os_release
 
 import os
 
-// options contains list of default os-release, initrd-release, extension-release options.
-pub const options = ['NAME', 'ID', 'ID_LIKE', 'PRETTY_NAME', 'CPE_NAME', 'VARIANT', 'VARIANT_ID',
-	'VERSION', 'VERSION_ID', 'VERSION_CODENAME', 'BUILD_ID', 'IMAGE_ID', 'IMAGE_VERSION',
+// known_options contains list of known options that may be used in os-release, initrd-release and extension-release
+// files described in [os_release(5)](https://www.freedesktop.org/software/systemd/man/latest/os-release.html#Options).
+// Do NOT rely on elements order in this array.
+pub const known_options = ['NAME', 'ID', 'ID_LIKE', 'PRETTY_NAME', 'FANCY_NAME', 'CPE_NAME', 'VARIANT',
+	'VARIANT_ID', 'VERSION', 'VERSION_ID', 'VERSION_CODENAME', 'BUILD_ID', 'IMAGE_ID', 'IMAGE_VERSION',
 	'RELEASE_TYPE', 'HOME_URL', 'DOCUMENTATION_URL', 'SUPPORT_URL', 'BUG_REPORT_URL',
-	'PRIVACY_POLICY_URL', 'SUPPORT_END', 'LOGO', 'ANSI_COLOR', 'VENDOR_NAME', 'VENDOR_URL',
-	'EXPERIMENT', 'EXPERIMENT_URL', 'DEFAULT_HOSTNAME', 'ARCHITECTURE', 'SYSEXT_LEVEL',
-	'CONFEXT_LEVEL', 'SYSEXT_SCOPE', 'CONFEXT_SCOPE', 'PORTABLE_PREFIXES']!
+	'PRIVACY_POLICY_URL', 'SUPPORT_END', 'LOGO', 'ANSI_COLOR', 'ANSI_COLOR_REVERSE', 'VENDOR_NAME',
+	'VENDOR_URL', 'EXPERIMENT', 'EXPERIMENT_URL', 'DEFAULT_HOSTNAME', 'ARCHITECTURE', 'SYSEXT_LEVEL',
+	'CONFEXT_LEVEL', 'SYSEXT_SCOPE', 'CONFEXT_SCOPE', 'PORTABLE_PREFIXES', 'PORTABLE_SCOPE']!
+
+@[deprecated: 'use known_options instead']
+pub const options = known_options
 
 // os_release reads `/etc/os-release` and `/usr/lib/os-release` files and returns parsed
 // os-release data. Empty map will be returned if files does not exits or reading issues
